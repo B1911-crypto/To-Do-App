@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>To-Do App</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#1e1e2f;
+    display:flex;
+    justify-content:center;
+    margin-top:60px;
+}
+
+.container{
+background:#6c6c8f;
+    color:rgb(14, 13, 13);
+    
+    padding:20px;
+    border-radius:10px;
+    width:350px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+input{
+    width:70%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px;
+    cursor:pointer;
+    border:none;
+    background:#28a745;
+    color:white;
+    border-radius:5px;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+    margin-top:20px;
+}
+
+li{
+    background:#eee;
+    margin:10px 0;
+    padding:10px;
+    display:flex;
+    justify-content:space-between;
+    border-radius:5px;
+}
+
+.delete{
+    background:red;
+    color:white;
+    border:none;
+    padding:5px 8px;
+    border-radius:5px;
+    cursor:pointer;
+}
+.done{
+    text-decoration: line-through;
+    color: gray;
+    position: relative;
+}
+
+.done::before{
+    content: "✔ ";
+    color: green;
+    font-weight: bold;
+}
+li{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+/* الخلفية المتحركة */
+.background{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+/* الدوائر */
+.background span{
+    position:absolute;
+    display:block;
+    width:40px;
+    height:40px;
+    background: rgba(255,255,255,0.2);
+    border-radius:50%;
+    animation: move 20s linear infinite;
+}
+
+/* أماكن وحركات مختلفة */
+.background span:nth-child(1){
+    left:10%;
+    animation-duration:15s;
+}
+.background span:nth-child(2){
+    left:25%;
+    width:60px;
+    height:60px;
+    animation-duration:18s;
+}
+.background span:nth-child(3){
+    left:50%;
+    animation-duration:12s;
+}
+.background span:nth-child(4){
+    left:70%;
+    width:80px;
+    height:80px;
+    animation-duration:22s;
+}
+.background span:nth-child(5){
+    left:85%;
+    animation-duration:17s;
+}
+
+/* الحركة */
+@keyframes move{
+    0%{
+        transform: translateY(100vh) scale(0);
+    }
+    50%{
+        transform: translateY(50vh) scale(1);
+    }
+    100%{
+        transform: translateY(-10vh) scale(0);
+    }
+}
+</style>
+
+</head>
+
+<body>
+<div class="background">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+<div class="container">
+    <h2>To-Do App</h2>
+
+    <input type="text" id="taskInput" placeholder="اكتب المهمة">
+    <button onclick="addTask()">إضافة</button>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let taskText = input.value.trim();
+
+    if (taskText === "") return;
+
+    let li = document.createElement("li");
+
+    // checkbox
+    let checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+
+    let span = document.createElement("span");
+    span.textContent = taskText;
+
+    // لما نعلم على المربع
+    checkbox.onchange = function () {
+        if (checkbox.checked) {
+            span.classList.add("done");
+        } else {
+            span.classList.remove("done");
+        }
+    };
+
+    let btn = document.createElement("button");
+    btn.textContent = "حذف";
+    btn.className = "delete";
+    btn.onclick = function () {
+        li.remove();
+    };
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    li.appendChild(btn);
+
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
